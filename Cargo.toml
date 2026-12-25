@@ -17,7 +17,7 @@ name = "passphrase"
 path = "src/main.rs"
 
 [dependencies]
-age = { version = "0.11", default-features = false, features = ["armor"] }
+age = { version = "0.13", default-features = false, features = ["armor"] }
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rand = "0.8"
