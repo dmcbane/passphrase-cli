@@ -1,0 +1,36 @@
+[package]
+name = "passphrase-cli"
+version = "0.5.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/dmcbane/passphrase-cli"
+readme = "README.md"
+keywords = ["passphrase", "password", "diceware", "generator", "cli"]
+categories = ["command-line-utilities"]
+description = "Cross-platform passphrase generator with optional encrypted wordlists"
+
+[lib]
+name = "passphrase"
+
+[[bin]]
+name = "passphrase"
+path = "src/main.rs"
+
+[dependencies]
+age = { version = "0.11", default-features = false, features = ["armor"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rand = "0.8"
+rpassword = "7"
+thiserror = "1"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"

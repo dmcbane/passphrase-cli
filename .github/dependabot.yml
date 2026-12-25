@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Rust crate dependencies declared in Cargo.toml / Cargo.lock.
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Bundle non-breaking bumps so we don't get a flood of separate PRs.
+      cargo-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Actions referenced from .github/workflows/*.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
