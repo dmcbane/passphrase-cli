@@ -76,12 +76,12 @@ If script execution is blocked, run it as:
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-### From source with cargo
+### With cargo
 
-Without cloning (the package is `passphrase-cli`; the command is `passphrase`):
+From [crates.io](https://crates.io/crates/passphrase-cli) (the package is `passphrase-cli`; the command is `passphrase`):
 
 ```sh
-cargo install --locked --git https://github.com/dmcbane/passphrase-cli
+cargo install --locked passphrase-cli
 ```
 
 Or from a clone:
