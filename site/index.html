@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>passphrase-cli</title>
+<meta name="description" content="A command-line passphrase generator for Linux, macOS, and Windows, with an embedded wordlist and support for encrypted custom ones.">
+<meta property="og:title" content="passphrase-cli">
+<meta property="og:description" content="Strong passphrases made of real words, from your terminal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231237d6'/%3E%3Crect x='3' y='7' width='10' height='3' fill='%23ffe14a'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1024);--ink:light-dark(#10142b,#eef0fb);--soft:light-dark(#4b5172,#adb4d6);--code:light-dark(#eceffc,#1a2145);--link:light-dark(#1237d6,#9db0ff);--bar:light-dark(#1237d6,#6f8aff);--rule:light-dark(#cdd3ee,#2c3565)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid #ffe14a;outline-offset:3px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+code{overflow-wrap:anywhere}
+pre{background:var(--code);padding:16px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:18ch}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:19px}
+p{max-width:66ch;margin:12px 0 0}
+.hero{background:#1237d6;color:#fff}
+.hero nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+.hero nav b{margin-right:auto}
+.hero nav a{color:#fff;padding:10px 0}
+.phrase{font-size:clamp(42px,9.6vw,128px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:0 auto clamp(28px,4vw,52px);max-width:1160px}
+.phrase span{white-space:nowrap}
+.phrase b{color:#ffe14a}
+.phrase i{font-style:normal;color:#93a9ff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.actions a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;background:#ffe14a;color:#10142b}
+.actions a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 56px}
+.bars{list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}
+.bars li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:center;margin-bottom:10px}
+.bars span{background:var(--bar);color:light-dark(#fff,#0c1024);font-weight:700;padding:9px 12px;white-space:nowrap}
+.bars .on span{background:#ffe14a;color:#10142b}
+dl{margin:20px 0 0}
+dl div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 32px;padding:14px 0;border-top:1px solid var(--rule)}
+dd{margin:0}
+@media(max-width:640px){.hero nav b{flex-basis:100%}dl div{grid-template-columns:1fr}}
+.tint{background:var(--code)}
+.tint pre{background:var(--bg)}
+footer{color:var(--soft);font-size:15px}
+footer p:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <nav aria-label="Main"><b>passphrase-cli</b><a href="#install">Install</a><a href="#options">Options</a><a href="https://github.com/dmcbane/passphrase-cli">GitHub</a></nav>
+  <p class="phrase" role="img" aria-label="Example passphrase: Daydreams2-Breakfast-Third-Facet-Horrify5"><span>Daydreams<b>2</b><i>-</i></span><wbr><span>Breakfast<i>-</i></span><wbr><span>Third<i>-</i></span><wbr><span>Facet<i>-</i></span><wbr><span>Horrify<b>5</b></span></p>
+  <h1>Strong passphrases made of real words</h1>
+  <p>A small command-line generator for Linux, macOS, and Windows. It picks words with your operating system’s secure random source, works offline, and needs no setup.</p>
+  <div class="actions"><a href="https://github.com/dmcbane/passphrase-cli/releases/latest">Download</a><a href="https://github.com/dmcbane/passphrase-cli">View source</a></div>
+</header>
+<main>
+<section class="band">
+  <div class="two">
+    <div>
+      <h2>Need more strength? Add a word.</h2>
+      <p>Each word is drawn from a list of 37,515, which adds about 15.2 bits of entropy. The digits add more: about 11.8 bits at the default length.</p>
+      <p>These totals assume an attacker already has the wordlist and knows your settings. Only the random choices are secret.</p>
+      <pre>passphrase --length 6</pre>
+    </div>
+    <ul class="bars" aria-label="Total entropy by number of words">
+      <li>4 words<span style="width:49.7%">67.0 bits</span></li>
+      <li class="on">5 words<span style="width:65.1%">87.8 (default)</span></li>
+      <li>6 words<span style="width:76.9%">103.6 bits</span></li>
+      <li>7 words<span style="width:88.4%">119.2 bits</span></li>
+      <li>8 words<span style="width:100%">134.8 bits</span></li>
+    </ul>
+  </div>
+</section>
+<section class="band tint" id="install">
+  <h2>Install</h2>
+  <div class="two" style="margin-top:24px">
+    <div>
+      <h3>Download a binary</h3>
+      <p>Get the archive for your system from the <a href="https://github.com/dmcbane/passphrase-cli/releases/latest">latest release</a>, unpack it, and put <code>passphrase</code> on your PATH. Each archive has a SHA-256 checksum file.</p>
+    </div>
+    <div>
+      <h3>Build with Cargo</h3>
+      <p>With a current Rust toolchain installed:</p>
+      <pre>cargo install --locked --git https://github.com/dmcbane/passphrase-cli</pre>
+    </div>
+  </div>
+</section>
+<section class="band" id="options">
+  <h2>Shape it to fit the password box</h2>
+  <pre>$ passphrase --count 2 --length 6 --separator random --separator-chars '-+~'
+Diameter9~Negotiate~Realms~Receded1+Underscoring+Cry
+Pushy-Slumbered8~4Twined-Wretch-Udder+Grains</pre>
+  <dl>
+    <div><dt><code>-c, --count</code></dt><dd>How many passphrases to print. The default is 4.</dd></div>
+    <div><dt><code>-l, --length</code></dt><dd>Words in each passphrase. The default is 5.</dd></div>
+    <div><dt><code>-s, --separator</code></dt><dd><code>dash</code> (the default), <code>dot</code>, <code>underline</code>, <code>asterisk</code>, <code>equals</code>, or <code>random</code>.</dd></div>
+    <div><dt><code>--separator-chars</code></dt><dd>The characters <code>random</code> may choose from, for sites that allow only certain symbols.</dd></div>
+    <div><dt><code>-w, --wordlist</code></dt><dd>Use your own list instead: plain text, or encrypted with <a href="https://age-encryption.org">age</a>.</dd></div>
+  </dl>
+</section>
+<section class="band tint">
+  <h2>Bring your own words, encrypted</h2>
+  <p>Encrypt a list with one word per line, then generate from it. You’ll be asked for its passphrase each time.</p>
+  <pre>passphrase encrypt-wordlist words.txt words.age --prompt-passphrase
+passphrase --wordlist words.age --prompt-passphrase</pre>
+</section>
+</main>
+<footer class="band">
+  <p>The code is <a href="https://github.com/dmcbane/passphrase-cli/blob/main/LICENSE">MIT licensed</a>. The embedded wordlist is derived from <a href="http://wordlist.aspell.net/">SCOWL</a>, Copyright 2000-2018 by Kevin Atkinson, under <a href="https://github.com/dmcbane/passphrase-cli/blob/main/LICENSES/SCOWL.txt">its own permissive terms</a>, with crude words removed.</p>
+</footer>
+</body>
+</html>

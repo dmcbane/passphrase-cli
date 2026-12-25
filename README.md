@@ -2,6 +2,8 @@
 
 Cross-platform passphrase generator with optional encrypted wordlists.
 
+Website: <https://dmcbane.github.io/passphrase-cli/>
+
 `passphrase` produces several diceware-style passphrases at once: a sequence of
 random words from a wordlist, joined by a separator, with random digits glued
 directly to words (never separated from their word by the separator). The
