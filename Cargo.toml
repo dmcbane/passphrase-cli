@@ -22,7 +22,7 @@ anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rand = "0.8"
 rpassword = "7"
-thiserror = "1"
+thiserror = "2"
 
 [dev-dependencies]
 assert_cmd = "2"
